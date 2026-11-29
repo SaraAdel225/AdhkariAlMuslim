@@ -1,0 +1,173 @@
+.my-adhkar {
+  padding-top: 44px;
+}
+
+.my-adhkar .container {
+  max-width: 900px;
+}
+
+.my-form {
+  padding: 24px 26px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  margin-bottom: 36px;
+}
+
+.my-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.my-label svg {
+  color: var(--gold-deep);
+}
+
+.my-form textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-dhikr);
+  font-size: 21px;
+  line-height: 1.9;
+  outline: none;
+}
+
+.my-form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(200, 162, 74, 0.15);
+}
+
+.my-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.my-count-label {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.my-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.my-presets button {
+  min-width: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.my-presets button.is-active {
+  background: var(--green-900);
+  color: var(--gold-soft);
+  border-color: var(--green-900);
+}
+
+.my-presets input {
+  width: 86px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.my-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.my-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.my-head h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 0;
+}
+
+.my-head h2 span {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--green-900);
+  color: var(--gold);
+  vertical-align: middle;
+}
+
+.my-list .dhikr-text {
+  padding-inline-end: 90px !important;
+  white-space: pre-wrap;
+}
+
+.my-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: -6px 0 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(180, 83, 42, 0.1);
+  font-weight: 700;
+}
+
+.my-confirm .btn {
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.btn-danger {
+  background: #b4532a;
+  color: #fff;
+}
+
+.my-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px 0;
+}
+
+@media (max-width: 640px) {
+  .my-form-actions {
+    width: 100%;
+    margin: 0;
+  }
+
+  .my-form-actions .btn {
+    flex: 1;
+  }
+
+  .my-list .dhikr-text {
+    padding-inline-end: 0 !important;
+  }
+}

@@ -1,0 +1,325 @@
+.settings-page {
+  max-width: 860px;
+  padding-top: 44px;
+  padding-bottom: 80px;
+  display: grid;
+  gap: 20px;
+}
+
+.settings-card {
+  padding: 28px 30px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.settings-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 0 0 16px;
+}
+
+.settings-card h2 svg {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  color: var(--gold);
+  background: var(--green-900);
+}
+
+.settings-card p {
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.ok-line {
+  color: var(--green-500) !important;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .ok-line {
+  color: var(--gold) !important;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field-label {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.seg button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.seg button.is-active {
+  background: var(--green-900);
+  color: var(--gold-soft);
+}
+
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.font-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.font-option.is-active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 162, 74, 0.2);
+}
+
+.font-sample {
+  font-size: 24px;
+  line-height: 1.8;
+}
+
+.font-option small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* مفتاح تشغيل/إيقاف */
+.toggle-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.toggle-row small {
+  display: block;
+  font-weight: 600;
+  color: #b4532a;
+  font-size: 13px;
+}
+
+.toggle-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 50px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background var(--transition);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: inset-inline-start var(--transition);
+}
+
+.toggle-row input:checked + .switch {
+  background: var(--green-500);
+}
+
+.toggle-row input:checked + .switch::after {
+  inset-inline-start: 25px;
+}
+
+.toggle-row input:focus-visible + .switch {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.sub-fields {
+  border: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.sub-fields:disabled {
+  opacity: 0.5;
+}
+
+.sub-fields .btn {
+  justify-self: start;
+  margin-top: 10px;
+}
+
+.inline-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+  font-weight: 700;
+}
+
+.inline-field input,
+.inline-field select {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.inline-field input[type='range'] {
+  padding: 0;
+  accent-color: var(--gold);
+  width: 180px;
+}
+
+.settings-card > .btn {
+  margin-top: 14px;
+}
+
+.note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  margin-top: 16px !important;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.note svg {
+  margin-top: 5px;
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.dl-progress {
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.dl-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-500), var(--gold));
+  transition: width 0.3s ease;
+}
+
+.dl-progress span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* شريط الأذان */
+.adhan-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 12px 22px;
+  border-radius: 999px;
+  background: var(--green-900);
+  color: #fff;
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow-lg);
+  font-weight: 700;
+  animation: reveal 0.3s ease both;
+}
+
+.adhan-bar > svg {
+  color: var(--gold);
+}
+
+.adhan-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gold);
+  color: var(--green-900);
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .settings-card {
+    padding: 22px 18px;
+  }
+
+  .inline-field {
+    flex-wrap: wrap;
+  }
+}

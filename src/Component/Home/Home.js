@@ -1,76 +1,84 @@
-import React, { useState } from 'react';
-import "./Home.css"
-import { motion } from "framer-motion"
-import {DataImg} from "./SwiperImg" 
-import { Swiper, SwiperSlide } from "swiper/react"
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faSun,
+  faMoon,
+  faCloudSun,
+  faPersonPraying,
+  faHeart,
+  faHandsPraying,
+  faArrowLeft,
+} from '@fortawesome/free-solid-svg-icons';
+import { href } from '../../router';
+import { useT } from '../../utils/i18n';
+import './Home.css';
 
-import "swiper/css";
-import "swiper/css/free-mode";
-import 'swiper/css/navigation';
-import "swiper/css/thumbs";
+const quickLinks = [
+  { to: '/adhkar/morning', label: 'أذكار الصباح', en: 'Morning', icon: faSun },
+  { to: '/adhkar/evening', label: 'أذكار المساء', en: 'Evening', icon: faMoon },
+  { to: '/adhkar/sleep', label: 'أذكار النوم', en: 'Sleep', icon: faCloudSun },
+  { to: '/adhkar/after-prayer', label: 'بعد الصلاة', en: 'After prayer', icon: faPersonPraying },
+  { to: '/adhkar/anxiety-grief', label: 'الهم والحزن', en: 'Anxiety & grief', icon: faHeart },
+  { to: '/tasbeeh', label: 'المسبحة', en: 'Tasbeeh', icon: faHandsPraying },
+];
 
-import {FreeMode , Navigation , Thumbs} from "swiper/modules";
+const Home = () => {
+  const t = useT();
+  return (
+    <section className="hero" id="home">
+      <div className="hero-pattern" aria-hidden="true" />
+      <div className="container hero-grid">
+        <div className="hero-content reveal">
+          <span className="hero-badge">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</span>
+          <h1>
+            {t('أذكار', 'Adhkar')} <span>{t('المسلم', 'Al‑Muslim')}</span>
+          </h1>
+          <p>
+            {t(
+              'مجموعة شاملة من الأذكار والأدعية التي ترافقك في يومك كله، من الصباح حتى المساء، ومن الصلاة والوضوء إلى الطعام والسفر — مع الصوت وعدّاد لكل ذكر.',
+              'A complete collection of daily adhkar and duas — morning and evening, prayer and wudu, food and travel — with audio and a counter for every dhikr.'
+            )}
+          </p>
+          <div className="hero-cta">
+            <a href={href('/adhkar')} className="btn btn-gold">
+              {t('ابدأ الأذكار', 'Start reading')}
+              <FontAwesomeIcon icon={faArrowLeft} className="flip-ltr" />
+            </a>
+            <a href={href('/about')} className="btn btn-ghost">
+              {t('تعرّف على الموقع', 'About the site')}
+            </a>
+          </div>
+        </div>
 
-const Home = ()=>{
-    const [thumbsSwiper, setThumbsSwiper] = useState(null);
-    return(
-        <div className="home" dir="rtl">
-                <Swiper
-                style={{
-                    "--swiper-navigation-color": "#fff",
-                }}
-                spaceBetween={10}
-                navigation={true}
-                thumbs={{swiper : thumbsSwiper}}
-                modules={[FreeMode,Navigation,Thumbs]}
-                className="mySwiper2"
-                >
-                    {
-                        DataImg.map((img)=>{
-                            return(
-                                <SwiperSlide key={img.id} style={{"background": `${img.bg}`}}  >
-                                    <motion.img
-                                    initial={{x:"10rem" ,opacity:0}}
-                                    animate={{x:0, opacity:1}}
-                                    transition={{duration:2, type:"spring"}}
-                                    src={img.img} alt=""
-                                    />
-                                    <motion.div
-                                    initial={{x:" -10rem" ,opacity:0}}
-                                    animate={{x:0, opacity:1}}
-                                    transition={{duration:2, type:"spring"}}
-                                    style={{"color": `${img.color}`}}
-                                    >
-                                        <h1>اهلا بكم في موقع أذكار المسلم</h1>
-                                        <p>يحتوي الموقع على مجموعة واسعة من الأذكار والأدعية التي تغطي مختلف جوانب حياة المسلم، بدءًا من الصباح وحتى الليل، ومن الصلاة والوضوء إلى الطعام والشراب وغيرها. إنه مصدر شامل ومتكامل للأذكار اليومية.</p>
-                                        <a href="/" className="button">الاذكار</a>
-                                    </motion.div>
-                                </SwiperSlide>
-                            )
-                        })
-                    }
-                </Swiper>
-                <Swiper
-                onSwiper={setThumbsSwiper}
-                spaceBetween = {10}
-                slidesPerView = {5}
-                freeMode ={true}
-                watchSlidesProgress={true}
-                modules={[FreeMode , Navigation, Thumbs]}
-                className="mySwiper"
-                >
-                    {
-                        DataImg.map((img)=>{
-                            return(
-                                <SwiperSlide key={img.id}>
-                                <img  src={img.img} alt=""/>
-                                </SwiperSlide>
-                            )
-                        })
-                    }
-                </Swiper>
+        <div className="hero-art reveal" aria-hidden="true">
+          <div className="arch">
+            <div className="arch-inner">
+              <svg className="star" viewBox="0 0 100 100">
+                <path d="M50 4l11.8 28.2L90 44l-28.2 11.8L50 84 38.2 55.8 10 44l28.2-11.8z" />
+                <rect x="27" y="21" width="46" height="46" transform="rotate(45 50 44)" />
+              </svg>
+              <p className="arch-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+              <p className="arch-sub">سُبْحَانَ اللَّهِ الْعَظِيمِ</p>
             </div>
-    )
-}
+          </div>
+          <span className="lantern lantern-1" />
+          <span className="lantern lantern-2" />
+        </div>
+      </div>
 
-export default Home
+      <div className="container">
+        <div className="quick-links reveal">
+          {quickLinks.map((q) => (
+            <a key={q.to} className="quick-card" href={href(q.to)}>
+              <span className="quick-icon">
+                <FontAwesomeIcon icon={q.icon} />
+              </span>
+              <span>{t(q.label, q.en)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Home;
