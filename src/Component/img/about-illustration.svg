@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="مسجد تحت الهلال ليلًا">
+  <style>
+    .twinkle { animation: twinkle 3s ease-in-out infinite; }
+    .t2 { animation-delay: .8s; } .t3 { animation-delay: 1.6s; } .t4 { animation-delay: 2.3s; }
+    @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+
+    .sparkle { transform-box: fill-box; transform-origin: center; animation: sparkle 4s ease-in-out infinite; }
+    .s2 { animation-delay: 1.3s; } .s3 { animation-delay: 2.6s; }
+    @keyframes sparkle { 0%,100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.4) rotate(45deg); opacity: .4; } }
+
+    .moon-glow { transform-box: fill-box; transform-origin: center; animation: pulse 5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.18); opacity: .55; } }
+
+    .moon { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .lantern-a { transform-box: view-box; transform-origin: 70px 0; animation: sway 4s ease-in-out infinite; }
+    .lantern-b { transform-box: view-box; transform-origin: 120px 0; animation: sway 3.4s ease-in-out infinite reverse; }
+    @keyframes sway { 0%,100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+
+    .flame { animation: flicker 1.8s ease-in-out infinite alternate; }
+    .flame.f2 { animation-duration: 2.3s; }
+    @keyframes flicker { 0% { opacity: 1; } 40% { opacity: .75; } 70% { opacity: .95; } 100% { opacity: .7; } }
+
+    .windows { animation: warm 4s ease-in-out infinite alternate; }
+    @keyframes warm { from { opacity: .95; } to { opacity: .7; } }
+
+    .cloud { animation: drift 38s linear infinite; }
+    .cloud.c2 { animation-duration: 55s; animation-delay: -20s; }
+    @keyframes drift { from { transform: translateX(-140px); } to { transform: translateX(460px); } }
+
+    .shooting { animation: shoot 9s ease-in infinite; opacity: 0; }
+    @keyframes shoot {
+      0%, 78% { transform: translate(0,0); opacity: 0; }
+      80% { opacity: 1; }
+      92% { transform: translate(-170px, 95px); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    .pattern { animation: breathe 8s ease-in-out infinite; }
+    @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .shooting { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071f18"/>
+      <stop offset="0.6" stop-color="#0f3d30"/>
+      <stop offset="1" stop-color="#1f7a5c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe2bd"/>
+      <stop offset="1" stop-color="#c8a24a"/>
+    </linearGradient>
+    <linearGradient id="mosque" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2e24"/>
+      <stop offset="1" stop-color="#061a14"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#efe2bd" stop-opacity="1"/>
+      <stop offset="1" stop-color="#efe2bd" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c8a24a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#c8a24a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="star8" width="50" height="50" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#c8a24a" stroke-width="0.8" opacity="0.18">
+        <path d="M25 5l5.9 14.1L45 25l-14.1 5.9L25 45l-5.9-14.1L5 25l14.1-5.9z"/>
+        <circle cx="25" cy="25" r="4"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <!-- السماء والزخرفة -->
+  <rect width="400" height="500" fill="url(#sky)"/>
+  <rect class="pattern" width="400" height="320" fill="url(#star8)"/>
+
+  <!-- النجوم -->
+  <g fill="#efe2bd">
+    <circle class="twinkle" cx="60" cy="70" r="1.6"/>
+    <circle class="twinkle t2" cx="110" cy="40" r="1.2"/>
+    <circle class="twinkle t3" cx="160" cy="95" r="1.4"/>
+    <circle class="twinkle t4" cx="250" cy="55" r="1.2"/>
+    <circle class="twinkle t2" cx="330" cy="140" r="1.5"/>
+    <circle class="twinkle t3" cx="40" cy="170" r="1.2"/>
+    <circle class="twinkle" cx="200" cy="30" r="1"/>
+    <circle class="twinkle t4" cx="355" cy="60" r="1"/>
+    <circle class="twinkle t2" cx="95" cy="130" r="1"/>
+    <circle class="twinkle t3" cx="215" cy="140" r="1.1"/>
+    <circle class="twinkle" cx="375" cy="215" r="1.2"/>
+  </g>
+  <g fill="#c8a24a">
+    <path class="sparkle" d="M140 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path class="sparkle s2" d="M300 200l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>
+    <path class="sparkle s3" d="M70 230l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z"/>
+    <path class="sparkle s2" d="M230 100l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z"/>
+  </g>
+
+  <!-- شهاب -->
+  <g class="shooting">
+    <path d="M330 40h60" stroke="url(#trail)" stroke-width="2" stroke-linecap="round" transform="rotate(-29 330 40)"/>
+    <circle cx="330" cy="40" r="2" fill="#fff8e0"/>
+  </g>
+
+  <!-- الهلال -->
+  <circle class="moon-glow" cx="290" cy="105" r="70" fill="url(#glow)"/>
+  <path class="moon" d="M300 60a46 46 0 1 0 22 86a38 38 0 1 1 -22 -86z" fill="url(#gold)"/>
+
+  <!-- السحب -->
+  <g fill="#e3efe8" opacity="0.08">
+    <path class="cloud" d="M20 190q0-16 18-16q6-14 24-12q14-10 28 2q18-2 20 14q14 2 12 12z"/>
+    <path class="cloud c2" d="M10 120q0-12 14-12q5-10 18-9q11-8 22 2q14-1 15 11q10 2 9 8z"/>
+  </g>
+
+  <!-- الفوانيس -->
+  <g class="lantern-a">
+    <line x1="70" y1="0" x2="70" y2="96" stroke="#c8a24a" stroke-width="1.5"/>
+    <circle class="flame" cx="70" cy="116" r="30" fill="url(#glow)"/>
+    <path d="M62 96h16l6 10v18l-6 10H62l-6-10v-18z" fill="#c8a24a"/>
+    <path class="flame" d="M64 104h12v22H64z" fill="#fff3cf"/>
+    <path d="M66 134h8l-4 8z" fill="#a8842f"/>
+  </g>
+  <g class="lantern-b">
+    <line x1="120" y1="0" x2="120" y2="56" stroke="#c8a24a" stroke-width="1.2"/>
+    <circle class="flame f2" cx="120" cy="72" r="22" fill="url(#glow)"/>
+    <path d="M114 56h12l4 8v14l-4 8h-12l-4-8V64z" fill="#c8a24a"/>
+    <path class="flame f2" d="M116 63h8v16h-8z" fill="#fff3cf"/>
+    <path d="M117 86h6l-3 6z" fill="#a8842f"/>
+  </g>
+
+  <!-- المسجد -->
+  <g fill="url(#mosque)" stroke="#c8a24a" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M318 430V250l-8-12h36l-8 12v180z"/>
+    <path d="M310 238l18-34 18 34z"/>
+    <path d="M62 430V270l-7-10h30l-7 10v160z"/>
+    <path d="M55 260l15-30 15 30z"/>
+    <path d="M96 430V340q0-38 38-46q38 8 38 46v90z"/>
+    <path d="M228 430V340q0-38 38-46q38 8 38 46v90z"/>
+    <path d="M140 430V300q0-70 60-88q60 18 60 88v130z"/>
+  </g>
+  <g fill="#c8a24a">
+    <rect x="199" y="184" width="2" height="28"/>
+    <path d="M206 176a8 8 0 1 0 0 12a6 6 0 1 1 0 -12z"/>
+    <rect x="133" y="276" width="1.6" height="18"/>
+    <rect x="265" y="276" width="1.6" height="18"/>
+    <circle cx="133.8" cy="274" r="3"/><circle cx="265.8" cy="274" r="3"/>
+    <circle cx="328" cy="200" r="3"/><circle cx="70" cy="226" r="3"/>
+  </g>
+
+  <!-- النوافذ المضيئة -->
+  <g class="windows" fill="#efe2bd">
+    <path d="M186 430v-50q0-14 14-18q14 4 14 18v50z"/>
+    <path d="M160 360v-18q0-8 7-10q7 2 7 10v18z"/>
+    <path d="M226 360v-18q0-8 7-10q7 2 7 10v18z"/>
+    <path d="M126 400v-22q0-8 8-10q8 2 8 10v22z"/>
+    <path d="M258 400v-22q0-8 8-10q8 2 8 10v22z"/>
+    <rect x="324" y="280" width="8" height="16" rx="4"/>
+    <rect x="66" y="296" width="8" height="16" rx="4"/>
+  </g>
+
+  <!-- الأرض -->
+  <path d="M0 430h400v70H0z" fill="#061a14"/>
+  <path d="M0 430h400" stroke="#c8a24a" stroke-width="2"/>
+  <path d="M0 452h400" stroke="#c8a24a" stroke-width="1" opacity="0.35"/>
+  <ellipse cx="200" cy="440" rx="90" ry="8" fill="#c8a24a" opacity="0.18"/>
+</svg>

@@ -1,0 +1,140 @@
+.names-page {
+  padding-top: 44px;
+}
+
+.names-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.names-tools .search {
+  flex: 1;
+  max-width: 520px;
+  margin: 0;
+}
+
+.names-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.name-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 22px 14px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-align: center;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.name-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pattern) center / 60px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.name-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.name-card:hover::before {
+  opacity: 0.4;
+}
+
+.name-num {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+
+.name-ar {
+  position: relative;
+  font-family: var(--font-dhikr);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--green-500);
+}
+
+[data-theme='dark'] .name-ar {
+  color: var(--gold);
+}
+
+.name-tr {
+  position: relative;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  direction: ltr;
+}
+
+.name-meaning {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
+}
+
+.name-card.is-active {
+  border-color: var(--gold);
+  background: var(--surface-2);
+}
+
+.name-card.is-active .name-meaning,
+.name-card:focus-visible .name-meaning {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 8px;
+}
+
+.names-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 32px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.names-note svg {
+  margin-top: 5px;
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .names-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .name-ar {
+    font-size: 26px;
+  }
+}

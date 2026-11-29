@@ -1,0 +1,72 @@
+.page-header {
+  position: relative;
+  overflow: hidden;
+  padding: 130px 0 56px;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(200, 162, 74, 0.2), transparent 55%),
+    linear-gradient(160deg, var(--green-950), var(--green-800));
+  border-bottom: 3px solid var(--gold);
+}
+
+.page-header-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: var(--pattern);
+  background-size: 80px;
+  opacity: 0.3;
+}
+
+.page-header-inner {
+  position: relative;
+}
+
+.crumbs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+.crumbs a {
+  color: var(--gold-soft);
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+.crumb-sep {
+  margin: 0 8px;
+  opacity: 0.5;
+}
+
+.page-eyebrow {
+  display: block;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.page-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.35;
+  margin: 4px 0 8px;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+@media (max-width: 520px) {
+  .page-header {
+    padding: 110px 0 44px;
+  }
+}
