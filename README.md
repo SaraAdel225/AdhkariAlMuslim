@@ -4,6 +4,8 @@
 
 **Daily adhkar, prayer times and the adhan in one place, with all of your data kept on your device.**
 
+### [🌐 Live demo — adhkarialmuslim.vercel.app](https://adhkarialmuslim.vercel.app)
+
 <img src="docs/cover.png" alt="Adhkar Al-Muslim" width="520">
 
 React 18 · PWA · Works offline · Arabic / English
@@ -61,7 +63,7 @@ The app has no sign-up, no backend and no database: everything a user saves stay
 
 - **[AlAdhan API](https://aladhan.com/prayer-times-api)** for prayer times, the only external service the app calls
 - **Google Fonts**: Cairo, Amiri, Noto Naskh Arabic, Scheherazade New
-- **Vercel** for hosting
+- **Vercel** for hosting ([adhkarialmuslim.vercel.app](https://adhkarialmuslim.vercel.app))
 
 ## Getting started
 
@@ -78,6 +80,7 @@ npm run build      # production build in /build
 ## Project structure
 
 ```
+docs/          cover.png (README image)
 public/
   sw.js · manifest.json · icons/ · audio/ (adhkar audio) · audio/adhan/
 src/
