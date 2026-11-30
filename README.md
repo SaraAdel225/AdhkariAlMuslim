@@ -30,19 +30,19 @@ The app has no sign-up, no backend and no database: everything a user saves stay
 
 | Feature | Description |
 | --- | --- |
-| 📖 Adhkar | All 132 Hisn al-Muslim categories, each on its own page with a readable URL (`/adhkar/morning`). A counter saves your progress and resets each day |
-| 🌅 Morning & evening | Switch between morning and evening adhkar. Morning wording changes to its evening form automatically |
-| 🔊 Audio | Play any dhikr or the whole category in a row, and save a category's audio for offline use |
-| 🔍 Search | Full-text search inside the adhkar, ignoring tashkeel and differences in how hamza and similar letters are written |
-| ⭐ Favorites | Save categories and individual adhkar to a single page |
-| 📿 Tasbeeh | Targets of 33, 100 or 1000, or no limit, with light haptic feedback |
-| 🕌 Prayer times | Times by city or device location, with a countdown to the next prayer and the Hijri date |
-| 📢 Adhan | Four muezzin voices, a dedicated Fajr adhan, and an on/off switch for each prayer |
-| 🧭 Qibla | Compass direction to the Kaaba on mobile, plus the distance to Makkah |
-| 💭 Wird for your mood | Pick how you feel (anxious, seeking calm, sad, starting your day, seeking forgiveness) and get authentic adhkar from Hisn al-Muslim, each one with its source |
-| 🤍 Between you and Allah | A private daily journal for a blessing, a dua, repentance and a good deed, with optional passcode encryption |
-| 📊 My stats | Current and best streaks, plus the last 14 days |
-| ✨ More | The 99 Names of Allah, Hijri occasions, your own custom adhkar, a dhikr of the day, sharing a dhikr as an image, light, dark and warm night-reading themes, and reminders |
+|  Adhkar | All 132 Hisn al-Muslim categories, each on its own page with a readable URL (`/adhkar/morning`). A counter saves your progress and resets each day |
+|  Morning & evening | Switch between morning and evening adhkar. Morning wording changes to its evening form automatically |
+|  Audio | Play any dhikr or the whole category in a row, and save a category's audio for offline use |
+|  Search | Full-text search inside the adhkar, ignoring tashkeel and differences in how hamza and similar letters are written |
+|  Favorites | Save categories and individual adhkar to a single page |
+|  Tasbeeh | Targets of 33, 100 or 1000, or no limit, with light haptic feedback |
+|  Prayer times | Times by city or device location, with a countdown to the next prayer and the Hijri date |
+|  Adhan | Four muezzin voices, a dedicated Fajr adhan, and an on/off switch for each prayer |
+|  Qibla | Compass direction to the Kaaba on mobile, plus the distance to Makkah |
+|  Wird for your mood | Pick how you feel (anxious, seeking calm, sad, starting your day, seeking forgiveness) and get authentic adhkar from Hisn al-Muslim, each one with its source |
+|  Between you and Allah | A private daily journal for a blessing, a dua, repentance and a good deed, with optional passcode encryption |
+|  My stats | Current and best streaks, plus the last 14 days |
+|  More | The 99 Names of Allah, Hijri occasions, your own custom adhkar, a dhikr of the day, sharing a dhikr as an image, light, dark and warm night-reading themes, and reminders |
 
 ## Tech stack
 
