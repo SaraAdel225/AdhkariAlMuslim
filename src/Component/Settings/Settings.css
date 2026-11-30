@@ -323,3 +323,69 @@
     flex-wrap: wrap;
   }
 }
+
+/* ===== الأذان ===== */
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.voice-option .voice-pick {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.voice-option .voice-pick svg {
+  color: var(--muted);
+}
+
+.voice-option.is-active .voice-pick {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 162, 74, 0.2);
+}
+
+.voice-option.is-active .voice-pick svg {
+  color: var(--done);
+}
+
+.prayer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prayer-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prayer-chips button.is-active {
+  background: var(--green-900);
+  border-color: var(--green-900);
+  color: var(--gold-soft);
+}
+
+.sub-fields .btn-row .btn {
+  margin-top: 4px;
+}

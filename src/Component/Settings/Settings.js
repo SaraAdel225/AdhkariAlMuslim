@@ -11,6 +11,8 @@ import {
   faPlay,
   faStop,
   faCircleInfo,
+  faCircleCheck,
+  faVolumeXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import data from '../Adhkari/adhkar.json';
 import PageHeader from '../PageHeader/PageHeader';
@@ -28,7 +30,10 @@ import {
   cacheAudio,
   clearAudioCache,
   audioUrl,
+  ADHAN_VOICES,
+  cacheAdhan,
 } from './pwa';
+import { PRAYERS } from '../Prayer/usePrayerTimes';
 import './Settings.css';
 
 const ALL_AUDIO = [...new Set(data.flatMap((c) => c.array.map((i) => i.audio)))];
@@ -107,16 +112,22 @@ const Settings = () => {
     refreshCached();
   };
 
-  const testAdhan = async () => {
+  const testAdhan = async (prayer = 'Dhuhr') => {
     if (adhanTesting) {
       stopAdhan();
       setAdhanTesting(false);
-      return;
+      if (adhanTesting === prayer) return;
     }
-    setAdhanTesting(true);
-    const kind = await playAdhan(s.adhan.volume);
-    if (kind === 'chime') setTimeout(() => setAdhanTesting(false), 3000);
+    setAdhanTesting(prayer);
+    await playAdhan(s.adhan.volume, { voice: s.adhan.voice, prayer, fajrVoice: s.adhan.fajrVoice, onEnd: () => setAdhanTesting(false) });
   };
+
+  // حفظ ملف الأذان المختار للاستخدام من غير إنترنت
+  useEffect(() => {
+    if (s.adhan.enabled) cacheAdhan(s.adhan.voice, s.adhan.fajrVoice);
+  }, [s.adhan.enabled, s.adhan.voice, s.adhan.fajrVoice]);
+
+  useEffect(() => () => stopAdhan(), []);
 
   return (
     <>
@@ -259,19 +270,72 @@ const Settings = () => {
         {/* الأذان */}
         <Section icon={faMosque} title={t('الأذان', 'Adhan')}>
           <Toggle checked={s.adhan.enabled} onChange={(v) => setAdhan({ enabled: v })} label={t('تشغيل الأذان عند دخول وقت الصلاة', 'Play the adhan at prayer time')} />
-          <label className="inline-field">
-            {t('مستوى الصوت', 'Volume')}
-            <input type="range" min="0.1" max="1" step="0.1" value={s.adhan.volume} onChange={(e) => setAdhan({ volume: Number(e.target.value) })} />
-          </label>
-          <button className="btn btn-outline" onClick={testAdhan}>
-            <FontAwesomeIcon icon={adhanTesting ? faStop : faPlay} />
-            {adhanTesting ? t('إيقاف', 'Stop') : t('تجربة الصوت', 'Test sound')}
-          </button>
+          <fieldset className="sub-fields" disabled={!s.adhan.enabled}>
+            <div className="field">
+              <span className="field-label">{t('صوت المؤذن', 'Muezzin')}</span>
+              <div className="voice-grid">
+                {ADHAN_VOICES.map((v) => (
+                  <div key={v.key} className={`voice-option ${s.adhan.voice === v.key ? 'is-active' : ''}`}>
+                    <button type="button" className="voice-pick" onClick={() => setAdhan({ voice: v.key })} aria-pressed={s.adhan.voice === v.key}>
+                      <FontAwesomeIcon icon={s.adhan.voice === v.key ? faCircleCheck : faMosque} />
+                      {t(v.ar, v.en)}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Toggle
+              checked={s.adhan.fajrVoice}
+              onChange={(v) => setAdhan({ fajrVoice: v })}
+              label={t('أذان خاص لصلاة الفجر', 'Special Fajr adhan')}
+              hint={t('فيه «الصلاة خير من النوم»', 'Includes “prayer is better than sleep”')}
+            />
+
+            <div className="field">
+              <span className="field-label">{t('الأذان في صلوات', 'Adhan for')}</span>
+              <div className="prayer-chips">
+                {PRAYERS.filter((p) => !p.notPrayer).map((p) => {
+                  const on = s.adhan.prayers[p.key] !== false;
+                  return (
+                    <button
+                      type="button"
+                      key={p.key}
+                      className={on ? 'is-active' : ''}
+                      aria-pressed={on}
+                      onClick={() => setAdhan({ prayers: { ...s.adhan.prayers, [p.key]: !on } })}
+                    >
+                      <FontAwesomeIcon icon={on ? faCheck : faVolumeXmark} />
+                      {t(p.label, p.en)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <label className="inline-field">
+              {t('مستوى الصوت', 'Volume')}
+              <input type="range" min="0.1" max="1" step="0.1" value={s.adhan.volume} onChange={(e) => setAdhan({ volume: Number(e.target.value) })} />
+            </label>
+
+            <div className="btn-row">
+              <button type="button" className="btn btn-outline" onClick={() => testAdhan('Dhuhr')}>
+                <FontAwesomeIcon icon={adhanTesting === 'Dhuhr' ? faStop : faPlay} />
+                {adhanTesting === 'Dhuhr' ? t('إيقاف', 'Stop') : t('اسمع الأذان', 'Preview adhan')}
+              </button>
+              {s.adhan.fajrVoice && (
+                <button type="button" className="btn btn-outline" onClick={() => testAdhan('Fajr')}>
+                  <FontAwesomeIcon icon={adhanTesting === 'Fajr' ? faStop : faPlay} />
+                  {adhanTesting === 'Fajr' ? t('إيقاف', 'Stop') : t('اسمع أذان الفجر', 'Preview Fajr adhan')}
+                </button>
+              )}
+            </div>
+          </fieldset>
           <p className="note">
             <FontAwesomeIcon icon={faCircleInfo} />
             {t(
-              'لو فيه ملف أذان باسم adhan.mp3 في فولدر public/audio هيشتغل، ولو مش موجود هيشتغل تنبيه هادي بدله.',
-              'If public/audio/adhan.mp3 exists it will play; otherwise a gentle chime plays instead.'
+              'الأذان بيشتغل طول ما الموقع أو التطبيق مفتوح، حتى لو في الخلفية. المتصفحات مش بتسمح لأي موقع يشغّل صوت وهو مقفول تمامًا، فلو قفلته هيوصلك إشعار بدل الأذان لو مفعّل الإشعارات. وأول مرة لازم تضغط في أي حتة في الصفحة عشان المتصفح يسمح بالصوت.',
+              'The adhan plays while the site or app is open, even in the background. Browsers don’t let websites play sound when fully closed, so you’ll get a notification instead if enabled. Tap anywhere on the page once so the browser allows sound.'
             )}
           </p>
         </Section>
