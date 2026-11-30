@@ -104,7 +104,8 @@ async function buildEvents(now) {
             url: '/prayer',
           });
         }
-        if ((n.enabled && n.atPrayer) || s.adhan.enabled) {
+        const adhanOn = s.adhan.enabled && s.adhan.prayers[p.key] !== false;
+        if ((n.enabled && n.atPrayer) || adhanOn) {
           events.push({
             key: `at-${p.key}`,
             at,
@@ -112,7 +113,8 @@ async function buildEvents(now) {
             body: en ? 'Prayer time has started' : 'حيّ على الصلاة',
             url: '/prayer',
             notify: n.enabled && n.atPrayer,
-            adhan: s.adhan.enabled,
+            adhan: adhanOn,
+            prayer: p.key,
           });
         }
       });
@@ -139,8 +141,9 @@ const Reminders = () => {
           markFired(ev.key);
           if (ev.notify !== false) showNotification(ev.title, ev.body, ev.url);
           if (ev.adhan) {
-            playAdhan(getSettings().adhan.volume);
+            const a = getSettings().adhan;
             setAdhanFor(ev.title);
+            playAdhan(a.volume, { voice: a.voice, prayer: ev.prayer, fajrVoice: a.fajrVoice, onEnd: () => setAdhanFor(null) });
           }
         }
       }

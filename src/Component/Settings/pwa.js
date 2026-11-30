@@ -153,29 +153,56 @@ export async function showNotification(title, body, url = '/') {
 }
 
 // ===== صوت التنبيه / الأذان =====
-// لو فيه ملف public/audio/adhan.mp3 يشتغل، ولو مش موجود يشتغل تنبيه هادي
+// ===== الأذان =====
+export const ADHAN_VOICES = [
+  { key: 'makkah', ar: 'أذان الحرم المكي', en: 'Makkah (Masjid al-Haram)' },
+  { key: 'refaat', ar: 'الشيخ محمد رفعت', en: 'Sheikh Muhammad Refaat' },
+  { key: 'alafasy', ar: 'الشيخ مشاري العفاسي', en: 'Sheikh Mishary Alafasy' },
+  { key: 'qatami', ar: 'الشيخ ناصر القطامي', en: 'Sheikh Nasser Al-Qatami' },
+];
+
+export const adhanPath = (voice, prayer, fajrVoice = true) =>
+  prayer === 'Fajr' && fajrVoice ? '/audio/adhan/fajr.mp3' : `/audio/adhan/${ADHAN_VOICES.some((v) => v.key === voice) ? voice : 'makkah'}.mp3`;
+
 let adhanAudio = null;
 
 export function stopAdhan() {
   if (adhanAudio) {
+    adhanAudio.onended = null;
     adhanAudio.pause();
     adhanAudio = null;
   }
 }
 
-export async function playAdhan(volume = 0.8) {
+/**
+ * تشغيل الأذان. لو الملف مش متاح أو المتصفح منع التشغيل، يشتغل تنبيه هادي بدله.
+ * opts: { voice, prayer, fajrVoice, onEnd }
+ */
+export async function playAdhan(volume = 0.8, opts = {}) {
   stopAdhan();
-  const a = new Audio(audioUrl('/audio/adhan.mp3'));
+  const a = new Audio(audioUrl(adhanPath(opts.voice, opts.prayer, opts.fajrVoice)));
   a.volume = volume;
   adhanAudio = a;
+  a.onended = () => {
+    if (adhanAudio === a) adhanAudio = null;
+    if (opts.onEnd) opts.onEnd();
+  };
   try {
     await a.play();
     return 'adhan';
   } catch (e) {
-    adhanAudio = null;
+    if (adhanAudio === a) adhanAudio = null;
     playChime(volume);
+    if (opts.onEnd) setTimeout(opts.onEnd, 3000);
     return 'chime';
   }
+}
+
+/** حفظ ملفات الأذان المختارة عشان تشتغل من غير إنترنت */
+export function cacheAdhan(voice, fajrVoice) {
+  const paths = [adhanPath(voice, 'Dhuhr')];
+  if (fajrVoice) paths.push(adhanPath(voice, 'Fajr', true));
+  return cacheAudio(paths).catch(() => {});
 }
 
 export function playChime(volume = 0.6) {

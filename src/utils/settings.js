@@ -29,6 +29,9 @@ export const DEFAULTS = {
   adhan: {
     enabled: false,
     volume: 0.8,
+    voice: 'makkah', // makkah | alafasy | refaat | qatami
+    fajrVoice: true, // أذان الفجر بـ«الصلاة خير من النوم»
+    prayers: { Fajr: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true },
   },
 };
 
@@ -40,7 +43,11 @@ const load = () => {
         ...DEFAULTS,
         ...saved,
         notify: { ...DEFAULTS.notify, ...(saved.notify || {}) },
-        adhan: { ...DEFAULTS.adhan, ...(saved.adhan || {}) },
+        adhan: {
+          ...DEFAULTS.adhan,
+          ...(saved.adhan || {}),
+          prayers: { ...DEFAULTS.adhan.prayers, ...((saved.adhan || {}).prayers || {}) },
+        },
       };
     }
   } catch (e) {}
