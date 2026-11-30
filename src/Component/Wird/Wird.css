@@ -1,0 +1,397 @@
+.wird {
+  padding-top: 48px;
+}
+
+/* ===== اختيار الحالة ===== */
+.mood-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.mood-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 16px 22px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.mood-chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.mood-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: var(--gold);
+  background: var(--green-900);
+  border: 1px solid rgba(200, 162, 74, 0.45);
+}
+
+.mood-label {
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.mood-count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mood-chip.is-active {
+  background: var(--green-900);
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+.mood-chip.is-active .mood-icon {
+  background: var(--gold);
+  color: var(--green-950);
+}
+
+/* بعد الاختيار: شريط مدمج */
+.mood-picker.is-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.mood-picker.is-compact .mood-chip {
+  flex-direction: row;
+  padding: 8px 16px 8px 8px;
+  padding-inline: 8px 18px;
+  border-radius: 999px;
+  box-shadow: none;
+  gap: 10px;
+}
+
+.mood-picker.is-compact .mood-icon {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+
+.mood-picker.is-compact .mood-label {
+  font-size: 15px;
+}
+
+/* ===== الآية ===== */
+.wird-verse {
+  margin: 0 0 28px;
+  padding: 28px 24px;
+  text-align: center;
+  border-radius: var(--radius);
+  background: var(--green-900) var(--pattern);
+  color: var(--gold-soft);
+}
+
+.wird-verse blockquote {
+  margin: 0;
+  font-family: var(--font-dhikr);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.9;
+  color: #fff8e6;
+  text-align: center;
+}
+
+.wird-verse figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+/* ===== التقدم ===== */
+.wird-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.wird-progress-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.wird-progress-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--done));
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.wird-progress-text {
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.wird-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wird-reset:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.wird-done {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--green-100);
+  border: 1px solid var(--done);
+}
+
+.wird-done > svg {
+  font-size: 26px;
+  color: var(--done);
+}
+
+.wird-done div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wird-done span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== بطاقات الأذكار ===== */
+.wird-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.wird-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 20px 26px 16px;
+  box-shadow: var(--shadow);
+  transition: opacity var(--transition), border-color var(--transition);
+}
+
+.wird-card.is-done {
+  border-inline-start-color: var(--done);
+  opacity: 0.72;
+}
+
+.wird-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.wird-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  background: var(--green-900);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.wird-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.wird-source svg {
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.wird-times {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+
+.wird-text {
+  font-family: var(--font-dhikr);
+  font-size: clamp(19px, 2.2vw, 23px);
+  line-height: 2.05;
+  margin: 0 0 14px;
+  cursor: pointer;
+  text-align: right;
+}
+
+.wird-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wird-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wird-actions > button:not(.audio-btn) {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.wird-actions > button:not(.audio-btn):hover {
+  color: var(--gold-deep);
+  border-color: var(--gold);
+}
+
+.wird-cat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-500);
+  text-decoration: none;
+}
+
+.wird-cat-link:hover {
+  text-decoration: underline;
+}
+
+[data-theme='dark'] .wird-cat-link {
+  color: var(--gold);
+}
+
+.wird-note {
+  margin: 32px 0 0;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+@media (max-width: 640px) {
+  .mood-picker {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mood-picker > .mood-chip:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .wird-card {
+    padding: 18px 18px 14px;
+  }
+  .wird-cat-link {
+    flex-basis: 100%;
+    margin: 4px 0 0;
+  }
+}
+
+/* ===== شريط الصفحة الرئيسية ===== */
+.mood-band {
+  padding: 80px 0 40px;
+}
+
+.mood-band .mood-picker {
+  margin-bottom: 0;
+}
+
+.journal-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  background: var(--green-900) var(--pattern);
+  color: var(--gold-soft);
+  text-decoration: none;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  transition: transform var(--transition);
+}
+
+.journal-link:hover {
+  transform: translateY(-2px);
+}
+
+.journal-link > svg:first-child {
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.journal-link span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: rgba(239, 226, 189, 0.85);
+}
+
+.journal-link strong {
+  font-size: 17px;
+  color: #fff8e6;
+}

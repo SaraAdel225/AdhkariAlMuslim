@@ -8,6 +8,8 @@ import {
   faStarAndCrescent,
   faChevronDown,
   faStar,
+  faHeartPulse,
+  faBookBookmark,
   faPenToSquare,
   faKaaba,
   faCalendarDays,
@@ -39,6 +41,8 @@ const Navbar = ({ path }) => {
   ];
 
   const more = [
+    { to: '/wird', label: t('وردك حسب حالتك', 'Wird for your mood'), icon: faHeartPulse },
+    { to: '/journal', label: t('بينك وبين ربنا', 'Private journal'), icon: faBookBookmark },
     { to: '/favorites', label: t('المفضلة', 'Favorites'), icon: faStar },
     { to: '/my-adhkar', label: t('أذكاري الخاصة', 'My Adhkar'), icon: faPenToSquare },
     { to: '/names', label: t('أسماء الله الحسنى', '99 Names of Allah'), icon: faBookQuran },
@@ -47,7 +51,7 @@ const Navbar = ({ path }) => {
     { to: '/stats', label: t('إحصائياتي', 'My Stats'), icon: faChartLine },
     { to: '/settings', label: t('الإعدادات', 'Settings'), icon: faGear },
   ];
-  const moreActive = more.some((m) => m.to === path);
+  const moreActive = more.some((m) => m.to === path || (m.to === '/wird' && path.startsWith('/wird/')));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
