@@ -19,6 +19,8 @@ const quick = [
   ['/about', 'عن الموقع', 'About'],
   ['/benefits', 'فوائد الأذكار', 'Benefits'],
   ['/adhkar', 'جميع الأذكار', 'All adhkar'],
+  ['/wird', 'وردك حسب حالتك', 'Wird for your mood'],
+  ['/journal', 'بينك وبين ربنا', 'Private journal'],
   ['/tasbeeh', 'المسبحة', 'Tasbeeh'],
   ['/prayer', 'مواقيت الصلاة', 'Prayer times'],
   ['/qibla', 'اتجاه القبلة', 'Qibla'],

@@ -1,0 +1,662 @@
+.journal {
+  padding-top: 48px;
+}
+
+/* ===== شريط الخصوصية ===== */
+.privacy-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--green-100);
+  border: 1px solid rgba(31, 122, 92, 0.35);
+  margin-bottom: 16px;
+}
+
+.privacy-bar.is-locked {
+  background: var(--green-900) var(--pattern);
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+.privacy-icon {
+  font-size: 26px;
+  color: var(--done);
+  flex-shrink: 0;
+}
+
+.privacy-bar.is-locked .privacy-icon {
+  color: var(--gold);
+}
+
+.privacy-text {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.privacy-text span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.privacy-bar.is-locked .privacy-text span {
+  color: rgba(239, 226, 189, 0.8);
+}
+
+.privacy-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.privacy-actions .btn,
+.pass-actions .btn,
+.backup-actions .btn {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+.privacy-bar.is-locked .btn-outline {
+  color: var(--gold-soft);
+  border-color: rgba(200, 162, 74, 0.6);
+}
+
+/* ===== الرقم السري ===== */
+.pass-panel {
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--gold);
+  background: var(--surface);
+}
+
+.pass-panel p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.pass-panel strong {
+  color: var(--ink);
+}
+
+.pass-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.pass-inputs input,
+.unlock-card input {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.pass-inputs input:focus,
+.unlock-card input:focus,
+.journal-field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 162, 74, 0.2);
+}
+
+.pass-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pass-error {
+  color: #c0392b !important;
+  font-weight: 700;
+}
+
+/* ===== شاشة القفل ===== */
+.unlock-card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.unlock-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  color: var(--gold);
+  background: var(--green-900);
+}
+
+.unlock-card h2 {
+  font-family: var(--font-display);
+  margin: 6px 0 0;
+  font-size: 28px;
+}
+
+.unlock-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.unlock-card input {
+  width: 100%;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+.unlock-card .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.forgot {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* ===== الأرقام ===== */
+.journal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.journal-stats > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.journal-stats svg {
+  grid-row: span 2;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.journal-stats strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.journal-stats span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== المحرّر ===== */
+.journal-editor {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+  margin-bottom: 36px;
+}
+
+.editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.editor-date {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-date strong {
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+
+.editor-date span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.day-nav {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.day-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.back-today {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px auto 0;
+  border: 0;
+  background: none;
+  color: var(--gold-deep);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.journal-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.journal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.field-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.field-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green-900);
+  color: var(--gold);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.field-verse {
+  font-family: var(--font-dhikr);
+  color: var(--gold-deep);
+  font-size: 16px;
+  text-align: right;
+}
+
+[data-theme='dark'] .field-verse {
+  color: var(--gold);
+}
+
+.field-verse small {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.journal-field textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 92px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.answered-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.answered-btn.is-on {
+  background: var(--done);
+  border-color: var(--done);
+  color: #fff;
+}
+
+.save-state {
+  min-height: 22px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: end;
+}
+
+.save-state.saved {
+  color: var(--done);
+}
+
+.save-state.error {
+  color: #c0392b;
+}
+
+/* ===== التبويبات والأرشيف ===== */
+.journal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.journal-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.journal-tabs button.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+.journal-tabs span {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.journal-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 0;
+}
+
+.journal-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.journal-day {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.journal-day.is-selected {
+  border-inline-start-color: var(--done);
+}
+
+.day-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.day-head > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.day-head span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.day-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.day-actions button,
+.hide-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.day-actions button:hover {
+  color: var(--gold-deep);
+  border-color: var(--gold);
+}
+
+.journal-day dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.day-row dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+
+[data-theme='dark'] .day-row dt {
+  color: var(--gold);
+}
+
+.answered-tag {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--done);
+  color: #fff;
+}
+
+.day-row dd {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  line-height: 1.9;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.hide-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ===== دعواتي ===== */
+.journal-duas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.journal-duas li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.journal-duas li.is-answered {
+  background: var(--green-100);
+  border-color: rgba(31, 122, 92, 0.4);
+}
+
+.dua-check {
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.is-answered .dua-check {
+  color: var(--done);
+}
+
+.journal-duas p {
+  margin: 0 0 4px;
+  white-space: pre-wrap;
+  line-height: 1.9;
+}
+
+.journal-duas span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== النسخ الاحتياطي ===== */
+.journal-backup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--line);
+}
+
+.journal-backup > div:first-child {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.journal-backup > div:first-child span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.backup-actions label {
+  cursor: pointer;
+}
+
+.btn.danger {
+  color: #c0392b;
+  border-color: rgba(192, 57, 43, 0.4);
+}
+
+.backup-actions .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .journal-fields {
+    grid-template-columns: 1fr;
+  }
+  .journal-stats {
+    grid-template-columns: 1fr;
+  }
+  .journal-editor {
+    padding: 18px 16px;
+  }
+  .editor-date strong {
+    font-size: 22px;
+  }
+}

@@ -12,6 +12,9 @@ import CtaBand from './Component/CtaBand/CtaBand';
 import AdhkarList from './Component/Adhkari/Adhkari';
 import Reader from './Component/Adhkari/Reader';
 import Favorites from './Component/Favorites/Favorites';
+import Wird from './Component/Wird/Wird';
+import MoodBand from './Component/Wird/MoodBand';
+import Journal from './Component/Journal/Journal';
 import Tasbeeh from './Component/Tasbeeh/Tasbeeh';
 import Prayer from './Component/Prayer/Prayer';
 import Stats from './Component/Stats/Stats';
@@ -44,6 +47,8 @@ const pageMeta = {
   '/occasions': ['المناسبات الإسلامية', 'Islamic Occasions', 'عدّ تنازلي لرمضان والعيدين وعرفة وعاشوراء، وأيام الصيام المستحب.'],
   '/my-adhkar': ['أذكاري الخاصة', 'My Adhkar'],
   '/settings': ['الإعدادات', 'Settings'],
+  '/journal': ['مساحة بينك وبين ربنا', 'Between You and Allah', 'يوميات خاصة على جهازك: نعمة تحمد الله عليها، ودعاء، وتوبة، وعمل صالح.'],
+  '/wird': ['وردك حسب حالتك', 'Wird for your mood', 'اختار إنت حاسس بإيه، ونقترح لك أذكارًا وأدعية صحيحة مناسبة مع مصدر كل ذكر.'],
 };
 
 const NotFound = () => {
@@ -73,6 +78,7 @@ const pages = {
   '/occasions': Occasions,
   '/my-adhkar': MyAdhkar,
   '/settings': Settings,
+  '/journal': Journal,
 };
 
 function App() {
@@ -124,13 +130,16 @@ function App() {
   }, [path, readerKey]);
 
   useEffect(() => {
-    if (path.startsWith('/adhkar/')) return;
+    if (path.startsWith('/adhkar/') || path.startsWith('/wird/')) return;
     const [ar, en, desc] = pageMeta[path] || ['الصفحة غير موجودة', 'Page not found'];
     setPageMeta(lang === 'en' ? en : ar, desc || pageMeta['/'][2]);
   }, [path, lang]);
 
+  const wirdMatch = path.match(/^\/wird(?:\/([^/]+))?\/?$/);
+
   let page;
-  if (readerMatch) page = <Reader key={readerKey} slug={readerMatch[1]} />;
+  if (wirdMatch) page = <Wird moodKey={wirdMatch[1]} />;
+  else if (readerMatch) page = <Reader key={readerKey} slug={readerMatch[1]} />;
   else if (pages[path]) {
     const Page = pages[path];
     page = <Page />;
@@ -140,6 +149,7 @@ function App() {
         <Home />
         <PrayerStrip />
         <DailyPanel />
+        <MoodBand />
         <About />
         <Benefit />
         <CtaBand />

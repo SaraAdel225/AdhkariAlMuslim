@@ -57,7 +57,7 @@ const FONT_MAX = 1.6;
 const FONT_STEP = 0.1;
 
 // العدّاد الدائري
-const Counter = ({ remaining, total, onClick, t }) => {
+export const Counter = ({ remaining, total, onClick, t }) => {
   const r = 26;
   const c = 2 * Math.PI * r;
   const progress = total ? (total - remaining) / total : 1;
@@ -79,7 +79,7 @@ const Counter = ({ remaining, total, onClick, t }) => {
 };
 
 // نسخ نص (مع بديل للمتصفحات القديمة)
-const copyText = async (text) => {
+export const copyText = async (text) => {
   try {
     await navigator.clipboard.writeText(text);
     return true;
